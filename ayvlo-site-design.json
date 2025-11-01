@@ -1,0 +1,146 @@
+{
+  "meta": {
+    "title": "Ayvlo Dark Theme Website Design Audit",
+    "version": "1.0.0",
+    "date": "2025-11-01",
+    "author": "Abdalla Adam",
+    "project": "Ayvlo – Autonomous Intelligence Platform",
+    "purpose": "Design review and spec for dark theme marketing site prior to Webflow/Framer handoff."
+  },
+  "brand": {
+    "palette": {
+      "obsidian_black": "#0E0E11",
+      "ash_graphite": "#1E1F23",
+      "cold_steel_gray": "#565A66",
+      "hyper_white": "#F8F8F8",
+      "electric_taupe": "#C6A678",
+      "signal_blue": "#3F8EFC"
+    },
+    "description": "Premium dark palette designed to evoke trust, precision, and intelligence."
+  },
+  "typography": {
+    "heading": {
+      "font_family": "Space Grotesk, Satoshi",
+      "h1": { "size": 72, "weight": 700, "line_height": 1.2, "color": "#F8F8F8" },
+      "h2": { "size": 40, "weight": 600, "color": "#F8F8F8" },
+      "h3": { "size": 28, "weight": 600, "color": "#F8F8F8" }
+    },
+    "body": {
+      "font_family": "Inter",
+      "large": { "size": 18, "line_height": 1.6, "color": "#D0D2D6" },
+      "medium": { "size": 16, "line_height": 1.6, "color": "#B0B2BB" }
+    },
+    "alignment": {
+      "body_text": "left",
+      "max_centered_blocks": 2
+    }
+  },
+  "layout": {
+    "spacing_scale": [8, 16, 24, 32, 48, 80, 160],
+    "container_width": "1200px",
+    "grid_columns": 12,
+    "border_radius": 16,
+    "section_vertical_rhythm": 160,
+    "divider_color": "#2A2B30"
+  },
+  "sections": {
+    "hero": {
+      "goal": "Instantly communicate Ayvlo's purpose and drive a single primary action.",
+      "issues": [
+        "Headline and subhead share similar visual weight.",
+        "Multiple CTAs competing in first viewport."
+      ],
+      "fixes": [
+        "Increase H1 to 64–72px, add subhead explaining value.",
+        "Limit to one primary CTA: 'Join Early Access'.",
+        "Secondary CTA: plain text link 'See how it works'.",
+        "Add subtle radial gradient behind hero text for depth."
+      ]
+    },
+    "navigation": {
+      "issues": [
+        "No active state styling.",
+        "Tight spacing between logo and links."
+      ],
+      "fixes": [
+        "Implement sticky nav with background #1E1F23 on scroll.",
+        "Add 1px bottom bar active indicator in Signal Blue.",
+        "Add 24px vertical padding; optional 'Get Access' button."
+      ]
+    },
+    "feature_grid": {
+      "issues": [
+        "Cards lack clear hierarchy and consistent spacing.",
+        "Icons vary in stroke and spacing."
+      ],
+      "fixes": [
+        "Convert to reusable Figma components (Auto Layout).",
+        "Card padding 32px, gap 16px, radius 16px.",
+        "Title 20px bold #F8F8F8, body 16px #B0B2BB, label 12–14px #C6A678.",
+        "Hover: translateY(-2px), shadow 0 4 16 rgba(0,0,0,0.4)."
+      ]
+    },
+    "footer": {
+      "issues": ["Needs stronger separation from page body."],
+      "fixes": [
+        "Add 1px top border #2A2B30.",
+        "Use three-column structure: Brand, Product, Company.",
+        "Footer text small caps, 60% opacity white."
+      ]
+    }
+  },
+  "color_usage_rules": {
+    "primary_background": "#0E0E11",
+    "surface_cards": "#1E1F23",
+    "cta_accent": "#C6A678",
+    "link_hover": "#3F8EFC",
+    "border_divider": "#2A2B30",
+    "text_primary": "#F8F8F8",
+    "text_secondary": "#B0B2BB",
+    "accessibility": {
+      "contrast_ratio_minimum": 4.5,
+      "check_contrast_on": ["paragraph", "button", "link"]
+    }
+  },
+  "motion": {
+    "transitions": {
+      "hover_duration_ms": 250,
+      "easing": "ease-out"
+    },
+    "effects": {
+      "card_hover": "scale(1.03) + shadow",
+      "stagger_reveal_delay_s": 0.15,
+      "cursor_glow": true,
+      "prefers_reduced_motion_support": true
+    }
+  },
+  "implementation_notes": {
+    "webflow": [
+      "Create global color and typography tokens.",
+      "Use consistent vertical rhythm (160px between sections).",
+      "Build hero, feature grid, footer as reusable components.",
+      "Include analytics tracking on CTA interactions."
+    ],
+    "framer": [
+      "Import tokens as variables.",
+      "Enable smooth 300ms ease-out transitions.",
+      "Stagger reveal animations on scroll."
+    ],
+    "accessibility": [
+      "All text meets WCAG AA contrast.",
+      "Keyboard focus visible on all CTAs.",
+      "ARIA labels for navigation and hero buttons."
+    ]
+  },
+  "checklist": [
+    "[ ] Hero resized with stronger hierarchy",
+    "[ ] CTA limited to one primary",
+    "[ ] Sticky nav + active state added",
+    "[ ] Feature cards componentized",
+    "[ ] Typography tokens applied globally",
+    "[ ] Color usage standardized",
+    "[ ] Hover & animation microstates implemented",
+    "[ ] Footer restructured",
+    "[ ] Accessibility audit passed"
+  ]
+}
